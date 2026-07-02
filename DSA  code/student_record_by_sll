@@ -1,0 +1,154 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct node
+{
+    int roll;
+    char name[50];
+    struct node *next;
+};
+
+struct node *head = NULL;
+
+// Add Student
+void add()
+{
+    struct node *newnode = (struct node*)malloc(sizeof(struct node));
+
+    printf("Enter Roll Number: ");
+    scanf("%d",&newnode->roll);
+
+    printf("Enter Name: ");
+    scanf("%s",newnode->name);
+
+    newnode->next = head;
+    head = newnode;
+}
+
+// Display Students
+void display()
+{
+    struct node *temp = head;
+
+    if(temp == NULL)
+    {
+        printf("No Records\n");
+        return;
+    }
+
+    printf("\nRoll\tName\n");
+    while(temp != NULL)
+    {
+        printf("%d\t%s\n",temp->roll,temp->name);
+        temp = temp->next;
+    }
+}
+
+// Search Student
+void search()
+{
+    int roll;
+    struct node *temp = head;
+
+    printf("Enter Roll Number to Search: ");
+    scanf("%d",&roll);
+
+    while(temp != NULL)
+    {
+        if(temp->roll == roll)
+        {
+            printf("Student Found: %d %s\n",temp->roll,temp->name);
+            return;
+        }
+        temp = temp->next;
+    }
+
+    printf("Student Not Found\n");
+}
+
+// Update Student
+void update()
+{
+    int roll;
+    struct node *temp = head;
+
+    printf("Enter Roll Number to Update: ");
+    scanf("%d",&roll);
+
+    while(temp != NULL)
+    {
+        if(temp->roll == roll)
+        {
+            printf("Enter New Name: ");
+            scanf("%s",temp->name);
+            printf("Record Updated\n");
+            return;
+        }
+        temp = temp->next;
+    }
+
+    printf("Student Not Found\n");
+}
+
+// Delete Student
+void deleteRecord()
+{
+    int roll;
+    struct node *temp = head, *prev;
+
+    printf("Enter Roll Number to Delete: ");
+    scanf("%d",&roll);
+
+    if(head == NULL)
+    {
+        printf("No Records\n");
+        return;
+    }
+
+    if(head->roll == roll)
+    {
+        head = head->next;
+        free(temp);
+        printf("Record Deleted\n");
+        return;
+    }
+
+    while(temp != NULL && temp->roll != roll)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if(temp == NULL)
+        printf("Student Not Found\n");
+    else
+    {
+        prev->next = temp->next;
+        free(temp);
+        printf("Record Deleted\n");
+    }
+}
+
+int main()
+{
+    int ch;
+
+    while(1)
+    {
+        printf("\n1.Add Student\n2.Display\n3.Search\n4.Update\n5.Delete\n6.Exit\n");
+        printf("Enter Choice: ");
+        scanf("%d",&ch);
+
+        switch(ch)
+        {
+            case 1: add(); break;
+            case 2: display(); break;
+            case 3: search(); break;
+            case 4: update(); break;
+            case 5: deleteRecord(); break;
+            case 6: exit(0);
+            default: printf("Invalid Choice\n");
+        }
+    }
+}
